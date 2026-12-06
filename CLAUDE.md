@@ -135,6 +135,7 @@ The tree is the same on both clients: `UIParent → MinimapCluster → MinimapCo
 - Blizzard only sets `MinimapContainer`'s scale and position, and Mappy forces its scale to 1 (`OverrideEditModeSize()`) and hides it at 0% alpha (see Alpha).
 - **Zoom buttons:** Blizzard shows `Minimap.ZoomIn`/`ZoomOut` only from `MinimapMixin:OnEnter` and hides them on `OnLeave`; with `HideZoomButtons` on, `MinimapOnEnter()` hides them right after.
 - **Button parents:** every registered addon button sits under `MinimapCluster`, whatever the auto-arrange setting. `StackButton()` reparents stacked buttons, and `StackMinimapButtons()` gives unstacked addon buttons the same parent and frame level. Blizzard buttons are always stacked, but only visible buttons get stacked, so one that hasn't been shown since login keeps Blizzard's parent (for the expansion landing page button, the original `MinimapBackdrop`, inside `Minimap`).
+- **Mail icon:** Blizzard's mail frame hides its envelope (`MailIcon`) in `OnHide`, which also fires when `MinimapCluster` or `UIParent` hides (Alt-Z, DynamicCam's "Hide entire UI"), and only shows it again on `UPDATE_PENDING_MAIL` (both clients; Alt-Z seen in game). The frame stays shown, so it keeps its slot in the ring. Mappy shows the envelope again from an `OnShow` hook while `HasNewMail()` is true. It sets the texture rather than calling `TryPlayMailNotification()`, which on retail replays the new mail animation.
 
 ### Alpha
 
