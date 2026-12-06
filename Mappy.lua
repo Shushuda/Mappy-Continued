@@ -663,6 +663,12 @@ function Mappy:InitializeMinimap()
     -- Also once now, for insets set before Mappy loaded
     self:ClearBlizzardInsets()
 
+    -- Blizzard bug workaround: anything that hides the mail frame (UIParent hides etc)
+    -- hides also the mail envelope, but only new mail brings it back
+    MinimapCluster.IndicatorFrame.MailFrame:HookScript("OnShow", function(pMailFrame)
+        pMailFrame.MailIcon:SetShown(HasNewMail())
+    end)
+
 	self:RegenEnabled()
 
     -- Schedule the configuration
