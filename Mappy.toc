@@ -2,7 +2,7 @@
 ## Notes: Minimap enhancements
 ## Title: Mappy Continued
 ## Author: John Stephen, LynchburgJack, Shushuda, wealdly, Little-Bunny-FuFu, Zuz666, Knaledge
-## Version: 6.0.0
+## Version: 6.0.1
 ## SavedVariables: gMappy_Settings
 ## OptionalDeps: GatherMate, GatherMate2, MBB, FarmHud, Immersion
 
