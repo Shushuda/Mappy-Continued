@@ -600,7 +600,7 @@ function Mappy:InitializeMinimap()
     -- Apply Edit Mode positioning on enter to avoid positioning issues (select frames only)
     hooksecurefunc(EditModeManagerFrame, "EnterEditMode", self.EditModeEnter)
 
-    -- Reapply addon positioning after Blizzard reapplies the Edit Mode layout (level up etc)
+    -- Reapply Mappy's position and size after Blizzard reapplies the Edit Mode layout (level up etc)
     hooksecurefunc(EditModeManagerFrame, "UpdateLayoutInfo", self.EditModeLayoutUpdated)
 
     -- Stop minimap rotation
@@ -1725,8 +1725,7 @@ function Mappy:ConfigureMinimap()
     if self.CurrentProfile.UseAddonPosition then
 	    self:SetFramePosition(MinimapCluster, self.CurrentProfile)
     else
-        C_EditMode.SetActiveLayout(
-            EditModeManagerFrame.layoutInfo.activeLayout)
+        self:ApplyEditModeAnchor(MinimapCluster)
     end
 
     self:OverrideEditModeSize()
@@ -2359,17 +2358,16 @@ function Mappy:EditModeEnter()
 end
 
 function Mappy:EditModeLayoutUpdated()
-    -- Addon positioning only, ConfigureMinimap's SetActiveLayout would loop back here
-    if Mappy.CurrentProfile.UseAddonPosition then
-        -- Undo Edit Mode's position and size instantly (unless editing)
-        -- No scheduler to avoid one frame visual bounce between positions
-        if not EditModeManagerFrame:IsEditModeActive() then
+    -- Undo Edit Mode's position (addon positioning) and size instantly (unless editing)
+    -- No scheduler to avoid one frame visual bounce between positions
+    if not EditModeManagerFrame:IsEditModeActive() then
+        if Mappy.CurrentProfile.UseAddonPosition then
             Mappy:SetFramePosition(MinimapCluster, Mappy.CurrentProfile)
-            Mappy:OverrideEditModeSize()
         end
-
-        Mappy:LoadProfile(Mappy.CurrentProfile)
+        Mappy:OverrideEditModeSize()
     end
+
+    Mappy:LoadProfile(Mappy.CurrentProfile)
 end
 
 function Mappy:UpdateMountedState()
